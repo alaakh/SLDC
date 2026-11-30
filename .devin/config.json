@@ -1,0 +1,49 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(**)",
+      "Write(.worktrees/**)",
+      "Write(docs/sdlc/**)",
+      "Exec(git status)",
+      "Exec(git diff)",
+      "Exec(git log)",
+      "Exec(git show)",
+      "Exec(git fetch)",
+      "Exec(git branch --show-current)",
+      "Exec(git rev-parse)",
+      "Exec(git symbolic-ref)",
+      "Exec(git worktree add)",
+      "Exec(git worktree list)",
+      "Exec(git add)",
+      "Exec(git commit)",
+      "Exec(git rebase)",
+      "Exec(git push -u origin)",
+      "Exec(gh auth status)",
+      "Exec(gh pr create)",
+      "Exec(gh pr view)",
+      "Exec(gh pr edit)",
+      "Exec(gh pr list)",
+      "Exec(mvn)",
+      "Exec(./mvnw)",
+      "Exec(mvnw)",
+      "Exec(mvnw.cmd)",
+      "Exec(./gradlew)",
+      "Exec(gradlew)",
+      "Exec(gradlew.bat)"
+    ],
+    "deny": [
+      "Exec(git push --force)",
+      "Exec(git push -f)",
+      "Exec(git push --force-with-lease)",
+      "Exec(git reset --hard)",
+      "Exec(git clean)",
+      "Exec(git branch -D)",
+      "Exec(git worktree remove)",
+      "Exec(gh pr merge)",
+      "Exec(gh repo delete)",
+      "Exec(rm -rf)",
+      "Write(.env*)",
+      "Write(**/.env*)"
+    ]
+  }
+}
