@@ -1,20 +1,18 @@
 # Requirements input
 
-Place the module's source documents here (Markdown preferred; export from Word/Confluence if needed):
+Place the module's source documents here (Markdown). They are **validated before planning** by the
+`requirements-intake` skill and **frozen** (commit SHA) for the run. Agents cannot edit this folder.
 
-| File | Content the orchestrator expects |
+| File | Must contain |
 |---|---|
-| `PRD.md` | Goals (`G-1`...), personas/roles, scope, non-functional requirements (`NFR-1`...) |
-| `FRD.md` | Functional requirements (`FR-1`...), use cases, business rules, validation, error cases |
-| `ERD.md` | Entities, attributes (type, nullability, length), keys, relationships, constraints (Mermaid `erDiagram` welcome) |
+| `PRD.md` | Goals `G-n`, roles/personas, scope in/out, measurable NFRs `NFR-n` (number + unit) |
+| `FRD.md` | Requirements `FR-n`, each with acceptance criteria, error cases (validation, not found, conflict, unauthorized) and allowed roles |
+| `ERD.md` | Entities with attribute types, nullability, lengths/precision, PK/FK/unique/check constraints, cardinalities, delete rules, PII markers (Mermaid `erDiagram` welcome) |
 
-Stable IDs (`G-x`, `FR-x`, `NFR-x`) are strongly recommended – they are used for traceability in the
-feature specs, commits and PRs.
+Flow:
+1. Add/update the documents and **commit** them.
+2. `/sdlc build the module from docs/requirements` -> the intake writes `docs/sdlc/questions.md`.
+3. Answer every blocking question in `docs/sdlc/questions.md`, update the docs if needed, commit.
+4. Tell Devin to continue -> requirements are locked (`.sdlc/requirements.lock.json`), design + backlog are proposed for approval.
 
-Then run, from the repository root in Devin:
-
-```
-/sdlc-orchestrator
-/sdlc-orchestrator requirements-dir=docs/requirements base-branch=develop
-/sdlc-orchestrator only=FEAT-003          # re-run a single feature
-```
+Changing requirements later: commit the change and run `/sdlc change request` - only impacted features are paused and re-planned.

@@ -4,6 +4,6 @@ trigger: glob
 globs: "**/*.java"
 ---
 
-When creating or modifying Java files, you MUST follow the `java-spring-coding` and `java-testing`
-skills (`.devin/skills/java-spring-coding/SKILL.md`, `.devin/skills/java-testing/SKILL.md`).
-Existing conventions in neighbouring code take precedence. Every acceptance criterion needs a test.
+When creating or modifying Java files, you MUST follow the `java-spring-coding`, `java-testing` and
+`security-standards` skills (`.devin/skills/<name>/SKILL.md`). Existing conventions in neighbouring code take
+precedence; contracts in `docs/design/**` take precedence over both. Every acceptance criterion needs a named test.
