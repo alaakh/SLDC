@@ -1,0 +1,22 @@
+# gitleaks configuration: default rules + project additions. Allowlist entries need human review (CODEOWNERS).
+title = "sdlc gitleaks config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "spring-datasource-password"
+description = "Hardcoded Spring datasource password"
+regex = '''(?i)spring\.datasource\.password\s*[=:]\s*[^\s$]{4,}'''
+keywords = ["spring.datasource.password"]
+
+[[rules]]
+id = "jwt-secret"
+description = "Hardcoded JWT/HMAC secret"
+regex = '''(?i)(jwt|hmac|signing)[._-]?(secret|key)\s*[=:]\s*["']?[A-Za-z0-9+/=_-]{16,}'''
+keywords = ["jwt", "hmac", "signing"]
+
+[allowlist]
+description = "Test containers and placeholders"
+regexes = ['''\$\{[A-Z0-9_]+\}''', '''(?i)testcontainers''', '''changeme''']
+paths = ['''(^|/)target/''', '''(^|/)build/''']

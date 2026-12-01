@@ -1,6 +1,5 @@
-# SDLC framework (local run state, audit trail, worktrees)
+# SDLC framework (feature and integration worktrees)
 .worktrees/
-.sdlc/
 AGENTS.local.md
 .devin/config.local.json
 

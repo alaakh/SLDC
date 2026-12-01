@@ -6,7 +6,7 @@
 ## Traceability
 | Source | Reference |
 |---|---|
-| Requirements lock | <commit sha from .sdlc/requirements.lock.json> |
+| Requirements lock | <commit sha from docs/sdlc/requirements-lock.md> |
 | PRD goals | <G-1, G-3> |
 | FRD requirements | <FR-4, FR-5> |
 | NFRs | <NFR-2 (p95 < 300 ms), NFR-5 (audit)> |

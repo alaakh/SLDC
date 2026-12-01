@@ -1,0 +1,25 @@
+# Replace the teams below. Every path here requires a review by its owners (ruleset: require_code_owner_review).
+*                                   @org/module-team
+
+# Agent rules, permissions, hooks, policy - humans only
+/.devin/                            @org/platform-leads
+/setup/                             @org/platform-leads
+/AGENTS.md                          @org/platform-leads
+
+# CI, quality gates, git hooks, secret scanning config
+/.github/                           @org/platform-leads
+/config/quality/                    @org/platform-leads
+/.githooks/                         @org/platform-leads
+/.gitleaks.toml                     @org/security
+
+# Requirements, approvals, contracts
+/docs/requirements/                 @org/product-owners
+/docs/sdlc/approvals/               @org/platform-leads @org/security
+/docs/design/                       @org/architects
+/docs/adr/                          @org/architects
+
+# Sensitive code
+**/security/                        @org/security
+**/*Security*.java                  @org/security
+/src/main/resources/db/migration/   @org/architects @org/dba
+/pom.xml                            @org/platform-leads

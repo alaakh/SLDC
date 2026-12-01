@@ -1,0 +1,104 @@
+# SDLC CI - the source of truth for every gate. Job names are the required status checks
+# (configure them in the branch ruleset, see setup/README.md: build, quality, security, api-compat).
+# Supply chain: pin third-party actions and images to a full commit SHA / digest before enabling.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  MAVEN_OPTS: -Xmx2g
+  JAVA_VERSION: '21'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '${{ env.JAVA_VERSION }}', cache: maven }
+      - name: Build, unit + integration tests (Testcontainers, Flyway on empty DB)
+        run: ./mvnw -B verify
+      - name: Flaky check - run the whole test suite a second time, results must be identical
+        run: ./mvnw -B surefire:test failsafe:integration-test failsafe:verify
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: test-reports, path: '**/target/*-reports/**', retention-days: 7 }
+
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions: { contents: read, pull-requests: write }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '${{ env.JAVA_VERSION }}', cache: maven }
+      - name: Gates - Spotless, Checkstyle, PMD/CPD, SpotBugs+FindSecBugs, ArchUnit, JaCoCo, PIT, licenses
+        run: ./mvnw -B -Psdlc-gates verify
+      - name: Coverage on changed files >= 80 %
+        id: jacoco
+        if: github.event_name == 'pull_request'
+        uses: madrapps/jacoco-report@v1.7.1
+        with:
+          paths: ${{ github.workspace }}/**/target/site/jacoco/jacoco.xml
+          token: ${{ secrets.GITHUB_TOKEN }}
+          min-coverage-overall: 80
+          min-coverage-changed-files: 80
+          fail-emoji: ':x:'
+      - name: Fail on changed-file coverage below threshold
+        if: github.event_name == 'pull_request' && steps.jacoco.outputs.coverage-changed-files != '' && steps.jacoco.outputs.coverage-changed-files < 80
+        run: exit 1
+      - name: No TODO / System.out / @Disabled / Thread.sleep in added lines
+        if: github.event_name == 'pull_request'
+        run: |
+          git diff -U0 "origin/${{ github.base_ref }}...HEAD" -- '*.java' | grep '^+' | grep -v '^+++' \
+            | grep -nE '\b(TODO|FIXME|XXX)\b|System\.(out|err)\.|printStackTrace\(|@Disabled|@Ignore\b|Thread\.sleep\(' \
+            && { echo "forbidden constructs in added lines"; exit 1; } || true
+
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Secrets scan (gitleaks)
+        run: |
+          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest git /repo --redact --no-banner \
+            --config /repo/.gitleaks.toml
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '${{ env.JAVA_VERSION }}', cache: maven }
+      - name: Dependency CVEs (fail on CVSS >= 7) + CycloneDX SBOM
+        env: { NVD_API_KEY: '${{ secrets.NVD_API_KEY }}' }
+        run: ./mvnw -B -Psdlc-security -DskipTests verify
+      - uses: actions/upload-artifact@v4
+        with: { name: sbom-and-cve-report, path: "target/bom.*\ntarget/dependency-check-report.*", retention-days: 30 }
+      - name: No SNAPSHOT dependencies / unknown repositories
+        run: |
+          ! grep -n -- '-SNAPSHOT' pom.xml
+          ! grep -nE '<(repository|pluginRepository)>' pom.xml
+
+  api-compat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: github.event_name == 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: OpenAPI breaking-change check (breaking = blocker)
+        run: |
+          SPEC=docs/design/openapi.yaml
+          if ! git cat-file -e "origin/${{ github.base_ref }}:$SPEC" 2>/dev/null; then echo "no base spec yet"; exit 0; fi
+          git show "origin/${{ github.base_ref }}:$SPEC" > /tmp/base-openapi.yaml
+          docker run --rm -v /tmp:/base -v "$PWD:/head" tufin/oasdiff:latest breaking /base/base-openapi.yaml "/head/$SPEC" --fail-on ERR

@@ -37,7 +37,7 @@ Never switch to H2 when production uses another engine.
 ## Determinism
 - No `Thread.sleep` (Awaitility), inject `Clock`, fixed seeds, no test-order dependence, no shared mutable state.
 - Deterministic synthetic data via builders; **no real PII**, no production data, no secrets.
-- Flaky = BLOCKER. The suite runs twice (`sdlc-gates.ps1 -Twice`, CI). Never retry-to-green, never `@Disabled`.
+- Flaky = BLOCKER. The suite runs twice (local gates and CI). Never retry-to-green, never `@Disabled`.
 
 ## Coverage and mutation
 - JaCoCo: >= 80 % lines on new/changed code; 100 % of ACs covered.

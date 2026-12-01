@@ -13,6 +13,6 @@ Flow:
 1. Add/update the documents and **commit** them.
 2. `/sdlc build the module from docs/requirements` -> the intake writes `docs/sdlc/questions.md`.
 3. Answer every blocking question in `docs/sdlc/questions.md`, update the docs if needed, commit.
-4. Tell Devin to continue -> requirements are locked (`.sdlc/requirements.lock.json`), design + backlog are proposed for approval.
+4. Tell Devin to continue -> requirements are locked (`docs/sdlc/requirements-lock.md`), design + backlog are proposed for approval.
 
 Changing requirements later: commit the change and run `/sdlc change request` - only impacted features are paused and re-planned.

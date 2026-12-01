@@ -1,0 +1,31 @@
+#!/bin/sh
+# SDLC pre-commit hook (a human activates it once: git config core.hooksPath .githooks - see setup/README.md).
+# 1) no large or binary files  2) no secrets (gitleaks)  3) formatting (spotless) for staged Java files.
+set -e
+MAX_KB=500
+fail=0
+
+for f in $(git diff --cached --name-only --diff-filter=ACM); do
+  [ -f "$f" ] || continue
+  size_kb=$(( $(wc -c < "$f") / 1024 ))
+  if [ "$size_kb" -gt "$MAX_KB" ]; then echo "pre-commit: $f is ${size_kb} KB (> ${MAX_KB} KB)"; fail=1; fi
+  case "$f" in
+    *.jar|*.war|*.zip|*.class|*.exe|*.dll|*.so|*.dylib|*.p12|*.jks|*.pem|*.key) echo "pre-commit: binary/secret file not allowed: $f"; fail=1 ;;
+    .env|*/.env|.env.*|*/.env.*) echo "pre-commit: env file not allowed: $f"; fail=1 ;;
+  esac
+done
+
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks git --pre-commit --staged --redact --no-banner || { echo "pre-commit: gitleaks found secrets"; fail=1; }
+else
+  echo "pre-commit: gitleaks not installed - secrets are still checked in CI"
+fi
+
+if git diff --cached --name-only | grep -q '\.java$'; then
+  if [ -x ./mvnw ]; then MVN=./mvnw; else MVN=mvn; fi
+  if grep -q 'spotless-maven-plugin' pom.xml 2>/dev/null; then
+    $MVN -q -B -Psdlc-gates spotless:check || { echo "pre-commit: run '$MVN -Psdlc-gates spotless:apply' (formatting)"; fail=1; }
+  fi
+fi
+
+exit $fail

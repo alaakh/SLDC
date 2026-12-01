@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="760" viewBox="0 0 780 760" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="780" height="760" fill="#ffffff"/>
+
+  <!-- 1. Router + module orchestrator -->
+  <rect x="15" y="12" width="750" height="66" rx="10" fill="#17375e"/>
+  <text x="390" y="40" text-anchor="middle" font-size="16" font-weight="600" fill="#ffffff">SDLC Router &amp; Module Orchestrator</text>
+  <text x="390" y="62" text-anchor="middle" font-size="12" fill="#ffffff">/sdlc router &#183; sdlc-orchestrator &#183; Planning &#183; Waves &#183; Dependency graph &#183; Governance</text>
+
+  <text x="390" y="100" text-anchor="middle" font-size="14" fill="#666666">&#8595;</text>
+
+  <!-- 2. Requirements & design -->
+  <rect x="15" y="112" width="750" height="66" rx="10" fill="#ffffff" stroke="#d9d9d9"/>
+  <text x="390" y="140" text-anchor="middle" font-size="16" font-weight="600" fill="#222222">Requirements &amp; Design Agents</text>
+  <text x="390" y="162" text-anchor="middle" font-size="12" fill="#555555">requirements-intake &#183; architect &#183; PRD &#183; FRD &#183; ERD &#183; OpenAPI contracts &#183; ADRs &#183; Human approval gate</text>
+
+  <text x="390" y="200" text-anchor="middle" font-size="14" fill="#666666">&#8595;</text>
+
+  <!-- 3. Foundation + wave planning -->
+  <rect x="15" y="212" width="367" height="66" rx="10" fill="#1b4d47"/>
+  <text x="198" y="240" text-anchor="middle" font-size="16" font-weight="600" fill="#ffffff">Foundation &#8212; FEAT-000</text>
+  <text x="198" y="262" text-anchor="middle" font-size="12" fill="#ffffff">Contracts &#183; Shared code &#183; CI &amp; quality gates</text>
+  <rect x="398" y="212" width="367" height="66" rx="10" fill="#1b4d47"/>
+  <text x="581" y="240" text-anchor="middle" font-size="16" font-weight="600" fill="#ffffff">Wave Planning</text>
+  <text x="581" y="262" text-anchor="middle" font-size="12" fill="#ffffff">Touch-sets &#183; Migration ranges &#183; Max 3 parallel</text>
+
+  <text x="390" y="300" text-anchor="middle" font-size="14" fill="#666666">&#8595;</text>
+
+  <!-- 4. Dynamic feature agent teams -->
+  <text x="15" y="334" font-size="15" font-weight="600" fill="#222222">Dynamic Feature Agent Teams (one git worktree + branch + PR each)</text>
+
+  <g font-size="12" fill="#555555">
+    <rect x="15" y="350" width="367" height="112" rx="8" fill="#ffffff" stroke="#d9d9d9"/>
+    <text x="27" y="376" font-size="14" font-weight="600" fill="#222222">Feature 1</text>
+    <text x="27" y="398">Feature Orchestrator (lead, state, checkpoints)</text>
+    <text x="27" y="416">Tester Agent &#8212; RED: failing AC tests + stubs</text>
+    <text x="27" y="434">Engineer Agent &#8212; GREEN / REFACTOR / FIX</text>
+    <text x="27" y="452">Reviewer + Security Agent &#8212; verdict &amp; DoD</text>
+
+    <rect x="398" y="350" width="367" height="112" rx="8" fill="#ffffff" stroke="#d9d9d9"/>
+    <text x="410" y="376" font-size="14" font-weight="600" fill="#222222">Feature 2</text>
+    <text x="410" y="398">Feature Orchestrator (lead, state, checkpoints)</text>
+    <text x="410" y="416">Tester Agent &#8212; RED: failing AC tests + stubs</text>
+    <text x="410" y="434">Engineer Agent &#8212; GREEN / REFACTOR / FIX</text>
+    <text x="410" y="452">Reviewer + Security Agent &#8212; verdict &amp; DoD</text>
+
+    <rect x="15" y="474" width="367" height="112" rx="8" fill="#ffffff" stroke="#d9d9d9"/>
+    <text x="27" y="500" font-size="14" font-weight="600" fill="#222222">Feature 3</text>
+    <text x="27" y="522">Feature Orchestrator (lead, state, checkpoints)</text>
+    <text x="27" y="540">Tester Agent &#8212; RED: failing AC tests + stubs</text>
+    <text x="27" y="558">Engineer Agent &#8212; GREEN / REFACTOR / FIX</text>
+    <text x="27" y="576">Reviewer + Security Agent &#8212; verdict &amp; DoD</text>
+
+    <rect x="398" y="474" width="367" height="112" rx="8" fill="#ffffff" stroke="#d9d9d9"/>
+    <text x="410" y="500" font-size="14" font-weight="600" fill="#222222">Feature N</text>
+    <text x="410" y="522">Feature Orchestrator (lead, state, checkpoints)</text>
+    <text x="410" y="540">Tester Agent &#8212; RED: failing AC tests + stubs</text>
+    <text x="410" y="558">Engineer Agent &#8212; GREEN / REFACTOR / FIX</text>
+    <text x="410" y="576">Reviewer + Security Agent &#8212; verdict &amp; DoD</text>
+  </g>
+
+  <text x="390" y="608" text-anchor="middle" font-size="14" fill="#666666">&#8595;</text>
+
+  <!-- 5. Integration & release -->
+  <rect x="15" y="620" width="750" height="66" rx="10" fill="#ffffff" stroke="#d9d9d9"/>
+  <text x="390" y="648" text-anchor="middle" font-size="16" font-weight="600" fill="#222222">Integration &amp; Release</text>
+  <text x="390" y="670" text-anchor="middle" font-size="12" fill="#555555">Conflict check (RED) &#183; Integration build (GREEN) &#183; Merge order &#183; CI gates &#183; Human review &amp; merge</text>
+
+  <!-- footer: shared standards -->
+  <text x="390" y="716" text-anchor="middle" font-size="11" fill="#777777">Skills used by every team: sdlc-operations &#183; java-spring-coding &#183; java-testing &#183; security-standards &#183; api-contracts</text>
+  <text x="390" y="734" text-anchor="middle" font-size="11" fill="#777777">flyway-migrations &#183; quality-gates &#183; git-branch-workflow &#183; definition-of-done &#183; Rules: AGENTS.md, java-coding, sql-migrations</text>
+</svg>

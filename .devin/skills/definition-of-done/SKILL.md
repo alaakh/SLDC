@@ -52,7 +52,7 @@ FEATURE_ID: <id>   BRANCH: <branch>   ITERATION: <n>   REVIEWER MODEL: <model>
 ## TDD history
 red tag <sha> -> first implementation commit <sha>: OK / VIOLATION (details)
 
-## Gates (sdlc-gates.ps1 -Twice)
+## Gates (local gates, build twice + CI checks)
 | Gate | Status | Detail |
 
 ## Definition of Done

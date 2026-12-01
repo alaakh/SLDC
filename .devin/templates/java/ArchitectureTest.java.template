@@ -1,0 +1,51 @@
+package ${basePackage}.architecture;
+
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noFields;
+import static com.tngtech.archunit.library.Architectures.layeredArchitecture;
+import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.slices;
+
+import com.tngtech.archunit.core.importer.ImportOption;
+import com.tngtech.archunit.junit.AnalyzeClasses;
+import com.tngtech.archunit.junit.ArchTest;
+import com.tngtech.archunit.lang.ArchRule;
+
+/** Layering rules from docs/design/package-layout.md. Owned by FEAT-000; changes need an ADR. */
+@AnalyzeClasses(packages = "${basePackage}", importOptions = ImportOption.DoNotIncludeTests.class)
+class ArchitectureTest {
+
+  @ArchTest
+  static final ArchRule layers =
+      layeredArchitecture()
+          .consideringOnlyDependenciesInLayers()
+          .layer("Api").definedBy("..api..")
+          .layer("Application").definedBy("..application..")
+          .layer("Domain").definedBy("..domain..")
+          .layer("Infrastructure").definedBy("..infrastructure..")
+          .whereLayer("Api").mayNotBeAccessedByAnyLayer()
+          .whereLayer("Application").mayOnlyBeAccessedByLayers("Api")
+          .whereLayer("Domain").mayOnlyBeAccessedByLayers("Api", "Application", "Infrastructure")
+          .whereLayer("Infrastructure").mayNotBeAccessedByAnyLayer();
+
+  @ArchTest
+  static final ArchRule domainIsFrameworkFree =
+      noClasses().that().resideInAPackage("..domain..")
+          .should().dependOnClassesThat().resideInAnyPackage("org.springframework.web..", "jakarta.servlet..");
+
+  @ArchTest
+  static final ArchRule controllersDoNotUseRepositories =
+      noClasses().that().resideInAPackage("..api..")
+          .should().dependOnClassesThat().haveSimpleNameEndingWith("Repository");
+
+  @ArchTest
+  static final ArchRule featuresAreIndependent =
+      slices().matching("${basePackage}.(*)..").should().beFreeOfCycles();
+
+  @ArchTest
+  static final ArchRule noFieldInjection =
+      noFields().should().beAnnotatedWith("org.springframework.beans.factory.annotation.Autowired");
+
+  @ArchTest
+  static final ArchRule noSystemOut =
+      noClasses().should().accessField(System.class, "out").orShould().accessField(System.class, "err");
+}

@@ -1,0 +1,15 @@
+{
+  "_comment": "Merge into your USER config (%APPDATA%\\devin\\config.json or ~/.config/devin/config.json) and start Devin with --sandbox. Sandbox domain filtering is user-level only and marked unstable by Devin.",
+  "sandbox": {
+    "allowed_domains": [
+      "repo.maven.apache.org",
+      "repo1.maven.org",
+      "github.com",
+      "api.github.com",
+      "codeload.github.com",
+      "**.githubusercontent.com"
+    ],
+    "denied_domains": [],
+    "network_mode": "full"
+  }
+}
